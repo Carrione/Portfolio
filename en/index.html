@@ -405,8 +405,8 @@
             <p class="project-tag">Education · Own app</p>
             <h3>Periodic table - Elementa</h3>
             <p class="project-meta">09/2026 → present · Clean Architecture + MVI</p>
-            <p>An interactive periodic table for students aged 11 to 15, in Czech and
-              English, for iPhone and iPad. I built the whole app on my own — from design
+            <p>An interactive periodic table for students aged 11 to 15, in Czech, English,
+              Ukrainian and Danish, for iPhone and iPad. I built the whole app on my own — from design
               through architecture and tests to the App Store release. It works offline,
               with no ads, no data collection and not a single third-party dependency.</p>
             <ul class="chips">
@@ -1288,8 +1288,12 @@
         of every value, written for students</li>
       <li><strong>Search</strong> — by symbol, name or atomic number, even without
         diacritics; elements that don’t match are only dimmed</li>
-      <li><strong>Czech and English</strong> — the language is switched inside the app,
-        independently of the system language</li>
+      <li><strong>Four languages</strong> — Czech, English, Ukrainian and Danish; the language
+        is switched inside the app, independently of the system language, and search finds
+        an element by its name in any of them</li>
+      <li><strong>Christmas decorations</strong> — from 24 November to 31 January it snows in
+        the app, a string of lights blinks above the table and the icon turns festive;
+        tapping the lights reveals a fun surprise</li>
     </ul>
     <h4>Architecture</h4>
     <ul class="dialog-list">
@@ -1299,13 +1303,17 @@
       <li>MVI in the presentation layer on top of Observation, navigation through flow
         controllers, dependencies wired in a composition root</li>
       <li>Swift 6 language mode with MainActor as the default isolation</li>
+      <li>Snow as a standalone Snowfall package with no dependencies on the rest of the
+        project — a testable simulation kept apart from rendering; based on performance
+        tests on an iPhone XS it is drawn with SpriteKit, which proved far lighter on the
+        CPU than SwiftUI Canvas</li>
     </ul>
     <h4>Quality</h4>
     <ul class="dialog-list">
       <li><strong>Tests</strong> — unit tests in Swift Testing for the domain, data and view
         models; UI tests in XCUITest</li>
       <li><strong>App Store screenshots</strong> — captured by a UI test in a separate test
-        plan, in both languages</li>
+        plan, in all four languages</li>
       <li><strong>Accessibility</strong> — VoiceOver labels and symbols in the legend, so
         colour is never the only carrier of information</li>
       <li><strong>Localization</strong> — String Catalogs in every package</li>
@@ -1315,7 +1323,7 @@
     <h4>Technologies</h4>
     <ul class="chips">
       <li>Swift 6</li><li>SwiftUI</li><li>Observation</li><li>Swift Concurrency</li><li>SPM</li>
-      <li>Swift Testing</li><li>XCUITest</li><li>String Catalogs</li>
+      <li>Swift Testing</li><li>XCUITest</li><li>String Catalogs</li><li>SpriteKit</li>
     </ul>
   </dialog>
 
